@@ -8,7 +8,6 @@ $baseDir = dirname($vendorDir);
 return array(
     'XCloner\\splitbrain\\PHPArchive\\' => array($vendorDir . '/splitbrain/php-archive/src'),
     'XCloner\\phpseclib\\' => array($vendorDir . '/phpseclib/phpseclib/phpseclib'),
-    'XCloner\\org\\bovigo\\vfs\\' => array($vendorDir . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs'),
     'XCloner\\Watchfulli\\XClonerCore\\' => array($baseDir . '/lib'),
     'XCloner\\Symfony\\Polyfill\\Php80\\' => array($vendorDir . '/symfony/polyfill-php80'),
     'XCloner\\Symfony\\Polyfill\\Mbstring\\' => array($vendorDir . '/symfony/polyfill-mbstring'),
@@ -32,7 +31,6 @@ return array(
     'XCloner\\Microsoft\\Graph\\' => array($vendorDir . '/microsoft/microsoft-graph/src'),
     'XCloner\\MicrosoftAzure\\Storage\\Common\\' => array($vendorDir . '/microsoft/azure-storage-common/src/Common'),
     'XCloner\\MicrosoftAzure\\Storage\\Blob\\' => array($vendorDir . '/microsoft/azure-storage-blob/src/Blob'),
-    'XCloner\\Mhetreramesh\\Flysystem\\' => array($vendorDir . '/mhetreramesh/flysystem-backblaze/src'),
     'XCloner\\League\\MimeTypeDetection\\' => array($vendorDir . '/league/mime-type-detection/src'),
     'XCloner\\League\\Flysystem\\WebDAV\\' => array($vendorDir . '/league/flysystem-webdav/src'),
     'XCloner\\League\\Flysystem\\Sftp\\' => array($vendorDir . '/league/flysystem-sftp/src'),

@@ -220,6 +220,15 @@ class Xcloner_Settings
     {
         return get_option($option_name, $default);
     }
+    public function get_exclusion_settings()
+    {
+        $confirmed = $this->get_xcloner_option('xcloner_regex_exclude_v2');
+        if (is_array($confirmed) && is_string($confirmed['patterns'] ?? null)) {
+            return array($confirmed['patterns'], \false);
+        }
+        $legacy = $this->get_xcloner_option('xcloner_regex_exclude', \false);
+        return array((string) $legacy, $legacy !== \false);
+    }
     /**
      * Get Server Unique Hash used to generate the unique backup name
      *
@@ -260,28 +269,31 @@ class Xcloner_Settings
         //CRON section
         add_settings_section('xcloner_cron_settings_group', ' ', array($this, 'xcloner_settings_section_cb'), 'xcloner_cron_settings_page');
         //REGISTERING THE 'GENERAL SECTION' FIELDS
-        register_setting('xcloner_general_settings_group', 'xcloner_backup_compression_level', array($this->xcloner_sanitization, "sanitize_input_as_int"));
+        register_setting('xcloner_general_settings_group', 'xcloner_backup_compression_level', array('type' => 'integer', 'sanitize_callback' => $this->xcloner_sanitization->integer_range('xcloner_backup_compression_level', 0, 9)));
         add_settings_field('xcloner_backup_compression_level', __('Backup Compression Level', 'xcloner-backup-and-restore'), array($this, 'do_form_range_field'), 'xcloner_settings_page', 'xcloner_general_settings_group', array('xcloner_backup_compression_level', __('Options between [0-9]. Value 0 means no compression, while 9 is maximum compression affecting cpu load', 'xcloner-backup-and-restore'), 0, 9));
-        register_setting('xcloner_general_settings_group', 'xcloner_encryption_key', array($this->xcloner_sanitization, "sanitize_input_as_string"));
+        register_setting('xcloner_general_settings_group', 'xcloner_encryption_key', array('type' => 'string', 'sanitize_callback' => array($this->xcloner_sanitization, 'sanitize_input_as_string')));
         add_settings_field('xcloner_encryption_key', __('Backup Encryption Key', 'xcloner-backup-and-restore'), array($this, 'do_form_text_field'), 'xcloner_settings_page', 'xcloner_general_settings_group', array('xcloner_encryption_key', __('Backup Encryption Key used to Encrypt/Decrypt backups, you might want to save this somewhere else as well.', 'xcloner-backup-and-restore'), $this->get_xcloner_encryption_key()));
-        register_setting('xcloner_general_settings_group', 'xcloner_enable_log', array($this->xcloner_sanitization, "sanitize_input_as_int"));
+        register_setting('xcloner_general_settings_group', 'xcloner_enable_log', array('type' => 'integer', 'sanitize_callback' => array($this->xcloner_sanitization, 'sanitize_checkbox')));
         add_settings_field('xcloner_enable_log', __('Enable XCloner Backup Log', 'xcloner-backup-and-restore'), array($this, 'do_form_switch_field'), 'xcloner_settings_page', 'xcloner_general_settings_group', array(
             'xcloner_enable_log',
             /* translators: %1$s is a value */
             sprintf(__('Enable the XCloner Backup log. You will find it stored under the Backup Storage Location, file %1$s', 'xcloner-backup-and-restore'), $this->get_logger_filename()),
         ));
-        register_setting('xcloner_general_settings_group', 'xcloner_enable_pre_update_backup', array($this->xcloner_sanitization, "sanitize_input_as_int"));
+        register_setting('xcloner_general_settings_group', 'xcloner_enable_pre_update_backup', array('type' => 'integer', 'sanitize_callback' => array($this->xcloner_sanitization, 'sanitize_checkbox')));
         add_settings_field('xcloner_enable_pre_update_backup', __('Generate Backups before Automatic WP Upgrades', 'xcloner-backup-and-restore'), array($this, 'do_form_switch_field'), 'xcloner_settings_page', 'xcloner_general_settings_group', array('xcloner_enable_pre_update_backup', sprintf(__('Attempt to generate a full site backup before applying automatic core updates.', 'xcloner-backup-and-restore'), $this->get_logger_filename())));
-        register_setting('xcloner_general_settings_group', 'xcloner_regex_exclude', array($this->xcloner_sanitization, "sanitize_input_as_raw"));
-        add_settings_field('xcloner_regex_exclude', __('Regex Exclude Files', 'xcloner-backup-and-restore'), array($this, 'do_form_textarea_field'), 'xcloner_settings_page', 'xcloner_general_settings_group', array('xcloner_regex_exclude', __('Regular expression match to exclude files and folders, example patterns provided below, one pattern per line', 'xcloner-backup-and-restore')));
+        register_setting('xcloner_general_settings_group', 'xcloner_regex_exclude_v2', array('type' => 'object', 'sanitize_callback' => array($this->xcloner_sanitization, 'sanitize_exclusion_settings')));
+        add_settings_field('xcloner_regex_exclude', __('Regex Exclude Files', 'xcloner-backup-and-restore'), array($this, 'do_exclusions_field'), 'xcloner_settings_page', 'xcloner_general_settings_group', array('xcloner_regex_exclude', __('Regular expression match to exclude files and folders, example patterns provided below, one pattern per line', 'xcloner-backup-and-restore')));
+        if ($this->get_xcloner_option('xcloner_enable_pre_update_backup')) {
+            add_settings_field('xcloner_pre_update_coverage', __('Pre-update backup coverage', 'xcloner-backup-and-restore'), array($this->xcloner_container, 'show_pre_update_coverage'), 'xcloner_settings_page', 'xcloner_general_settings_group');
+        }
         //REGISTERING THE 'SYSTEM SECTION' FIELDS
-        register_setting('xcloner_system_settings_group', 'xcloner_size_limit_per_request', array($this->xcloner_sanitization, "sanitize_input_as_int"));
+        register_setting('xcloner_system_settings_group', 'xcloner_size_limit_per_request', array('type' => 'integer', 'sanitize_callback' => $this->xcloner_sanitization->integer_range('xcloner_size_limit_per_request', 0, 1024)));
         add_settings_field('xcloner_size_limit_per_request', __('Data Size Limit Per Request', 'xcloner-backup-and-restore'), array($this, 'do_form_range_field'), 'xcloner_system_settings_page', 'xcloner_system_settings_group', array('xcloner_size_limit_per_request', __('Use this option to set how much file data can XCloner backup in one AJAX request. Range 0-1024 MB', 'xcloner-backup-and-restore'), 0, 1024));
-        register_setting('xcloner_system_settings_group', 'xcloner_files_to_process_per_request', array($this->xcloner_sanitization, "sanitize_input_as_int"));
+        register_setting('xcloner_system_settings_group', 'xcloner_files_to_process_per_request', array('type' => 'integer', 'sanitize_callback' => $this->xcloner_sanitization->integer_range('xcloner_files_to_process_per_request', 0, 1000)));
         add_settings_field('xcloner_files_to_process_per_request', __('Files To Process Per Request', 'xcloner-backup-and-restore'), array($this, 'do_form_range_field'), 'xcloner_system_settings_page', 'xcloner_system_settings_group', array('xcloner_files_to_process_per_request', __('Use this option to set how many files XCloner should process at one time before doing another AJAX call', 'xcloner-backup-and-restore'), 0, 1000));
-        register_setting('xcloner_system_settings_group', 'xcloner_directories_to_scan_per_request', array($this->xcloner_sanitization, "sanitize_input_as_int"));
+        register_setting('xcloner_system_settings_group', 'xcloner_directories_to_scan_per_request', array('type' => 'integer', 'sanitize_callback' => $this->xcloner_sanitization->integer_range('xcloner_directories_to_scan_per_request', 0, 1000)));
         add_settings_field('xcloner_directories_to_scan_per_request', __('Directories To Scan Per Request', 'xcloner-backup-and-restore'), array($this, 'do_form_range_field'), 'xcloner_system_settings_page', 'xcloner_system_settings_group', array('xcloner_directories_to_scan_per_request', __('Use this option to set how many directories XCloner should scan at one time before doing another AJAX call', 'xcloner-backup-and-restore'), 0, 1000));
-        register_setting('xcloner_system_settings_group', 'xcloner_database_records_per_request', array($this->xcloner_sanitization, "sanitize_input_as_int"));
+        register_setting('xcloner_system_settings_group', 'xcloner_database_records_per_request', array('type' => 'integer', 'sanitize_callback' => $this->xcloner_sanitization->integer_range('xcloner_database_records_per_request', 0, 100000)));
         add_settings_field('xcloner_database_records_per_request', __('Database Records Per Request', 'xcloner-backup-and-restore'), array($this, 'do_form_range_field'), 'xcloner_system_settings_page', 'xcloner_system_settings_group', array('xcloner_database_records_per_request', __('Use this option to set how many database table records should be fetched per AJAX request, or set to 0 to fetch all.  Range 0-100000 records', 'xcloner-backup-and-restore'), 0, 100000));
         /*register_setting('xcloner_system_settings_group', 'xcloner_diff_backup_recreate_period', array($this->xcloner_sanitization, "sanitize_input_as_int"));
           add_settings_field(
@@ -294,9 +306,9 @@ class Xcloner_Settings
                __('Use this option to set when a full backup should be recreated if the scheduled backup type is set to \'Full Backup+Differential Backups\' ','xcloner-backup-and-restore'),
                )
           );*/
-        register_setting('xcloner_system_settings_group', 'xcloner_exclude_files_larger_than_mb', array($this->xcloner_sanitization, "sanitize_input_as_int"));
+        register_setting('xcloner_system_settings_group', 'xcloner_exclude_files_larger_than_mb', array('type' => 'integer', 'sanitize_callback' => $this->xcloner_sanitization->integer_range('xcloner_exclude_files_larger_than_mb', 0, 1000)));
         add_settings_field('xcloner_exclude_files_larger_than_mb', __('Exclude files larger than (MB)', 'xcloner-backup-and-restore'), array($this, 'do_form_number_field'), 'xcloner_system_settings_page', 'xcloner_system_settings_group', array('xcloner_exclude_files_larger_than_mb', __('Use this option to automatically exclude files larger than a certain size in MB, or set to 0 to include all. Range 0-1000 MB', 'xcloner-backup-and-restore')));
-        register_setting('xcloner_system_settings_group', 'xcloner_split_backup_limit', array($this->xcloner_sanitization, "sanitize_input_as_int"));
+        register_setting('xcloner_system_settings_group', 'xcloner_split_backup_limit', array('type' => 'integer', 'sanitize_callback' => $this->xcloner_sanitization->integer_range('xcloner_split_backup_limit', 0, 10000)));
         add_settings_field('xcloner_split_backup_limit', __('Split Backup Archive Limit (MB)', 'xcloner-backup-and-restore'), array($this, 'do_form_number_field'), 'xcloner_system_settings_page', 'xcloner_system_settings_group', array('xcloner_split_backup_limit', __('Use this option to automatically split the backup archive into smaller parts. Range  0-10000 MB', 'xcloner-backup-and-restore')));
         register_setting('xcloner_system_settings_group', 'xcloner_force_tmp_path_site_root', array('sanitize_callback' => 'absint'));
         add_settings_field('xcloner_force_tmp_path_site_root', __('Force Temporary Path Within XCloner Storage', 'xcloner-backup-and-restore'), array($this, 'do_form_switch_field'), 'xcloner_system_settings_page', 'xcloner_system_settings_group', array('xcloner_force_tmp_path_site_root', __('Enable this option if you want the XCloner Temporary Path to be within your XCloner Storage Location', 'xcloner-backup-and-restore')));
@@ -494,32 +506,19 @@ class Xcloner_Settings
 		<?php 
     }
     // textarea field content cb
-    public function do_form_textarea_field($params)
+    public function do_exclusions_field($params)
     {
-        if (!isset($params['3'])) {
-            $params[3] = 0;
-        }
-        if (!isset($params['2'])) {
-            $params[2] = 0;
-        }
-        list($fieldname, $label, $value, $disabled) = $params;
-        if (!$value) {
-            $value = $this->get_xcloner_option($fieldname);
-        }
+        list($fieldname, $label) = $params;
+        list($value, $legacy) = $this->get_exclusion_settings();
         // output the field
         ?>
         <div class="row">
             <div class="input-field col s10 m10 l8">
-                <textarea class="validate" <?php 
-        echo $disabled ? "disabled" : "";
-        ?> name="<?php 
+                <textarea class="validate" name="xcloner_regex_exclude_v2[patterns]" id="<?php 
         echo esc_attr($fieldname);
-        ?>" // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                          id="<?php 
-        echo esc_attr($fieldname);
-        ?>" type="text" class="validate"
-                          value=""><?php 
-        echo isset($value) ? esc_attr($value) : '';
+        ?>">
+<?php 
+        echo esc_textarea($value);
         ?></textarea>
             </div>
             <div class="col s2 m2 ">
@@ -529,6 +528,48 @@ class Xcloner_Settings
         ?>" data-tooltip-id=""><i class="material-icons">help_outline</i></a>
             </div>
             <div class="col s12">
+                <?php 
+        if ($legacy) {
+            ?>
+                    <p><?php 
+            echo esc_html__('Your saved exclusions still use the previous behavior. Changes to this list are ignored unless you confirm them below.', 'xcloner-backup-and-restore');
+            ?></p>
+                    <?php 
+            if (Xcloner_Sanitization::exclusion_lines($value, \true) !== Xcloner_Sanitization::exclusion_patterns($value)) {
+                ?>
+                        <p><?php 
+                echo esc_html__('Review the whole list before confirming. Blank lines or different line endings can change which rules are applied and which files are backed up.', 'xcloner-backup-and-restore');
+                ?></p>
+                    <?php 
+            }
+            ?>
+                    <?php 
+            $affected_lines = Xcloner_Sanitization::exclusion_lines_after_first_empty($value);
+            ?>
+                    <?php 
+            if ($affected_lines) {
+                ?>
+                        <p><?php 
+                echo esc_html(sprintf(
+                    /* translators: %s is a comma-separated list of line numbers. */
+                    __('Rules on these lines can become active after confirmation: %s.', 'xcloner-backup-and-restore'),
+                    implode(', ', $affected_lines)
+                ));
+                ?></p>
+                    <?php 
+            }
+            ?>
+                    <p>
+                        <label>
+                            <input type="checkbox" name="xcloner_regex_exclude_v2[confirmed]" value="1">
+                            <span><?php 
+            echo esc_html__('Apply the reviewed exclusion list using the new rules', 'xcloner-backup-and-restore');
+            ?></span>
+                        </label>
+                    </p>
+                <?php 
+        }
+        ?>
                 <ul class="xcloner_regex_exclude_limit">
                     <li>Exclude all except .php file: <span
                                 class="regex_pattern"><?php 

@@ -389,6 +389,8 @@ class Xcloner_Archive extends Tar
         if (!$this->filesystem->get_tmp_filesystem()->has($this->filesystem->get_included_files_handler())) {
             $this->logger->error(sprintf("Missing the includes file handler %s, aborting...", $this->filesystem->get_included_files_handler()));
             $return['finished'] = 1;
+            $return['error'] = \true;
+            $return['error_message'] = 'Could not create the backup archive: the file inventory is missing.';
             return $return;
         }
         $included_files_handler = $this->filesystem->get_included_files_handler(1);
@@ -408,7 +410,7 @@ class Xcloner_Archive extends Tar
         while (!$file->eof() && $counter <= $this->files_to_process_per_request) {
             $current_line_str = $file->current();
             $line = str_getcsv($current_line_str);
-            $relative_path = stripslashes($line[0]);
+            $relative_path = stripslashes($line[0] ?? '');
             $start_filesystem = "start_filesystem";
             if (isset($line[4])) {
                 $start_filesystem = $line[4];

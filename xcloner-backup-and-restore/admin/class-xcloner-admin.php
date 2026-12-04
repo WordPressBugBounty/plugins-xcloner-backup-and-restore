@@ -130,7 +130,7 @@ class Xcloner_Admin
                 \wp_die(\__('Nonce verification failed', 'xcloner-backup-and-restore'), $statusCode);
                 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             }
-            $nonce = wp_unslash($_POST['xcloner_remote_storage_nonce']);
+            $nonce = \wp_unslash($_POST['xcloner_remote_storage_nonce']);
             if (!\wp_verify_nonce($nonce, 'xcloner_remote_storage_action')) {
                 \wp_die(\__('Nonce verification failed', 'xcloner-backup-and-restore'), $statusCode);
                 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -223,7 +223,7 @@ class Xcloner_Admin
                        class="nav-tab col s12 m3 l3 <?php 
         echo $active_tab == 'general_options' ? 'nav-tab-active' : '';
         ?>"><?php 
-        echo esc_html__('General Options', 'xcloner-backup-and-restore');
+        echo \esc_html__('General Options', 'xcloner-backup-and-restore');
         ?>
                     </a>
                 </li>
@@ -232,7 +232,7 @@ class Xcloner_Admin
                        class="nav-tab col s12 m3 l3 <?php 
         echo $active_tab == 'system_options' ? 'nav-tab-active' : '';
         ?>"><?php 
-        echo esc_html__('System Options', 'xcloner-backup-and-restore');
+        echo \esc_html__('System Options', 'xcloner-backup-and-restore');
         ?>
                     </a>
                 </li>

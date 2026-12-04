@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit9833a701906c29e14e899e7bad4efc59
+class ComposerStaticInitf6e02fea38b0f2fc3a14ebb6c9b24345
 {
     public static $files = array (
         '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
@@ -14,17 +14,17 @@ class ComposerStaticInit9833a701906c29e14e899e7bad4efc59
         '37a3dc5111fe8f707ab4c132ef1dbc62' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/functions_include.php',
         '383eaff206634a77a1be54e64e6459c7' => __DIR__ . '/..' . '/sabre/uri/lib/functions.php',
         '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
-        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
         '2b9d0f43f9552984cfa82fee95491826' => __DIR__ . '/..' . '/sabre/event/lib/coroutine.php',
         'd81bab31d3feb45bfe2f283ea3c8fdf7' => __DIR__ . '/..' . '/sabre/event/lib/Loop/functions.php',
         'a1cce3d26cc15c00fcd0b3354bd72c88' => __DIR__ . '/..' . '/sabre/event/lib/Promise/functions.php',
         '3569eecfeed3bcf0bad3c998a494ecb8' => __DIR__ . '/..' . '/sabre/xml/lib/Deserializer/functions.php',
         '93aa591bc4ca510c520999e34229ee79' => __DIR__ . '/..' . '/sabre/xml/lib/Serializer/functions.php',
+        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
         'decc78cc4436b1292c6c0d151b19445c' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/bootstrap.php',
-        'a1105708a18b76903365ca1c4aa61b02' => __DIR__ . '/..' . '/symfony/translation/Resources/functions.php',
         '1f87db08236948d07391152dccb70f04' => __DIR__ . '/..' . '/google/apiclient-services/autoload.php',
         'b067bc7112e384b61c701452d53a14a8' => __DIR__ . '/..' . '/mtdowling/jmespath.php/src/JmesPath.php',
         'ebdb698ed4152ae445614b69b5e4bb6a' => __DIR__ . '/..' . '/sabre/http/lib/functions.php',
+        'a1105708a18b76903365ca1c4aa61b02' => __DIR__ . '/..' . '/symfony/translation/Resources/functions.php',
         '8a9dc1de0ca7e01f3e08231539562f61' => __DIR__ . '/..' . '/aws/aws-sdk-php/src/functions.php',
         'a8d3953fd9959404dd22d3dfcd0a79f0' => __DIR__ . '/..' . '/google/apiclient/src/aliases.php',
     );
@@ -34,7 +34,6 @@ class ComposerStaticInit9833a701906c29e14e899e7bad4efc59
         array (
             'XCloner\\splitbrain\\PHPArchive\\' => 30,
             'XCloner\\phpseclib\\' => 18,
-            'XCloner\\org\\bovigo\\vfs\\' => 23,
             'XCloner\\Watchfulli\\XClonerCore\\' => 31,
             'XCloner\\Symfony\\Polyfill\\Php80\\' => 31,
             'XCloner\\Symfony\\Polyfill\\Mbstring\\' => 34,
@@ -58,7 +57,6 @@ class ComposerStaticInit9833a701906c29e14e899e7bad4efc59
             'XCloner\\Microsoft\\Graph\\' => 24,
             'XCloner\\MicrosoftAzure\\Storage\\Common\\' => 38,
             'XCloner\\MicrosoftAzure\\Storage\\Blob\\' => 36,
-            'XCloner\\Mhetreramesh\\Flysystem\\' => 31,
             'XCloner\\League\\MimeTypeDetection\\' => 33,
             'XCloner\\League\\Flysystem\\WebDAV\\' => 32,
             'XCloner\\League\\Flysystem\\Sftp\\' => 30,
@@ -94,10 +92,6 @@ class ComposerStaticInit9833a701906c29e14e899e7bad4efc59
         'XCloner\\phpseclib\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib',
-        ),
-        'XCloner\\org\\bovigo\\vfs\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs',
         ),
         'XCloner\\Watchfulli\\XClonerCore\\' =>
         array (
@@ -190,10 +184,6 @@ class ComposerStaticInit9833a701906c29e14e899e7bad4efc59
         'XCloner\\MicrosoftAzure\\Storage\\Blob\\' =>
         array (
             0 => __DIR__ . '/..' . '/microsoft/azure-storage-blob/src/Blob',
-        ),
-        'XCloner\\Mhetreramesh\\Flysystem\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/mhetreramesh/flysystem-backblaze/src',
         ),
         'XCloner\\League\\MimeTypeDetection\\' =>
         array (
@@ -5288,7 +5278,6 @@ class ComposerStaticInit9833a701906c29e14e899e7bad4efc59
         'XCloner\\League\\MimeTypeDetection\\GeneratedExtensionToMimeTypeMap' => __DIR__ . '/..' . '/league/mime-type-detection/src/GeneratedExtensionToMimeTypeMap.php',
         'XCloner\\League\\MimeTypeDetection\\MimeTypeDetector' => __DIR__ . '/..' . '/league/mime-type-detection/src/MimeTypeDetector.php',
         'XCloner\\League\\MimeTypeDetection\\OverridingExtensionToMimeTypeMap' => __DIR__ . '/..' . '/league/mime-type-detection/src/OverridingExtensionToMimeTypeMap.php',
-        'XCloner\\Mhetreramesh\\Flysystem\\BackblazeAdapter' => __DIR__ . '/..' . '/mhetreramesh/flysystem-backblaze/src/BackblazeAdapter.php',
         'XCloner\\MicrosoftAzure\\Storage\\Blob\\BlobRestProxy' => __DIR__ . '/..' . '/microsoft/azure-storage-blob/src/Blob/BlobRestProxy.php',
         'XCloner\\MicrosoftAzure\\Storage\\Blob\\BlobSharedAccessSignatureHelper' => __DIR__ . '/..' . '/microsoft/azure-storage-blob/src/Blob/BlobSharedAccessSignatureHelper.php',
         'XCloner\\MicrosoftAzure\\Storage\\Blob\\Internal\\BlobResources' => __DIR__ . '/..' . '/microsoft/azure-storage-blob/src/Blob/Internal/BlobResources.php',
@@ -7756,6 +7745,8 @@ class ComposerStaticInit9833a701906c29e14e899e7bad4efc59
         'XCloner\\Watchfulli\\XClonerCore\\Xcloner_Api' => __DIR__ . '/../..' . '/lib/Xcloner_Api.php',
         'XCloner\\Watchfulli\\XClonerCore\\Xcloner_Archive' => __DIR__ . '/../..' . '/lib/Xcloner_Archive.php',
         'XCloner\\Watchfulli\\XClonerCore\\Xcloner_Archive_Restore' => __DIR__ . '/../..' . '/lib/Xcloner_Archive_Restore.php',
+        'XCloner\\Watchfulli\\XClonerCore\\Xcloner_Backblaze_Adapter' => __DIR__ . '/../..' . '/lib/Xcloner_Backblaze_Adapter.php',
+        'XCloner\\Watchfulli\\XClonerCore\\Xcloner_Backblaze_Http_Client' => __DIR__ . '/../..' . '/lib/Xcloner_Backblaze_Http_Client.php',
         'XCloner\\Watchfulli\\XClonerCore\\Xcloner_Composer_Actions' => __DIR__ . '/../..' . '/lib/Xcloner_Composer_Actions.php',
         'XCloner\\Watchfulli\\XClonerCore\\Xcloner_Database' => __DIR__ . '/../..' . '/lib/Xcloner_Database.php',
         'XCloner\\Watchfulli\\XClonerCore\\Xcloner_Deactivator' => __DIR__ . '/../..' . '/lib/Xcloner_Deactivator.php',
@@ -7772,26 +7763,6 @@ class ComposerStaticInit9833a701906c29e14e899e7bad4efc59
         'XCloner\\Watchfulli\\XClonerCore\\Xcloner_Settings' => __DIR__ . '/../..' . '/lib/Xcloner_Settings.php',
         'XCloner\\Watchfulli\\XClonerCore\\Xcloner_cli' => __DIR__ . '/../..' . '/lib/Xcloner_cli.php',
         'XCloner\\Watchfulli\\XClonerCore\\Xcloner_i18n' => __DIR__ . '/../..' . '/lib/Xcloner_i18n.php',
-        'XCloner\\org\\bovigo\\vfs\\DotDirectory' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/DotDirectory.php',
-        'XCloner\\org\\bovigo\\vfs\\Quota' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/Quota.php',
-        'XCloner\\org\\bovigo\\vfs\\content\\FileContent' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/FileContent.php',
-        'XCloner\\org\\bovigo\\vfs\\content\\LargeFileContent' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/LargeFileContent.php',
-        'XCloner\\org\\bovigo\\vfs\\content\\SeekableFileContent' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/SeekableFileContent.php',
-        'XCloner\\org\\bovigo\\vfs\\content\\StringBasedFileContent' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/content/StringBasedFileContent.php',
-        'XCloner\\org\\bovigo\\vfs\\vfsStream' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStream.php',
-        'XCloner\\org\\bovigo\\vfs\\vfsStreamAbstractContent' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamAbstractContent.php',
-        'XCloner\\org\\bovigo\\vfs\\vfsStreamBlock' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamBlock.php',
-        'XCloner\\org\\bovigo\\vfs\\vfsStreamContainer' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamContainer.php',
-        'XCloner\\org\\bovigo\\vfs\\vfsStreamContainerIterator' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamContainerIterator.php',
-        'XCloner\\org\\bovigo\\vfs\\vfsStreamContent' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamContent.php',
-        'XCloner\\org\\bovigo\\vfs\\vfsStreamDirectory' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamDirectory.php',
-        'XCloner\\org\\bovigo\\vfs\\vfsStreamException' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamException.php',
-        'XCloner\\org\\bovigo\\vfs\\vfsStreamFile' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamFile.php',
-        'XCloner\\org\\bovigo\\vfs\\vfsStreamWrapper' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamWrapper.php',
-        'XCloner\\org\\bovigo\\vfs\\visitor\\vfsStreamAbstractVisitor' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/visitor/vfsStreamAbstractVisitor.php',
-        'XCloner\\org\\bovigo\\vfs\\visitor\\vfsStreamPrintVisitor' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/visitor/vfsStreamPrintVisitor.php',
-        'XCloner\\org\\bovigo\\vfs\\visitor\\vfsStreamStructureVisitor' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/visitor/vfsStreamStructureVisitor.php',
-        'XCloner\\org\\bovigo\\vfs\\visitor\\vfsStreamVisitor' => __DIR__ . '/..' . '/mikey179/vfsstream/src/main/php/org/bovigo/vfs/visitor/vfsStreamVisitor.php',
         'XCloner\\phpseclib\\Crypt\\AES' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/Crypt/AES.php',
         'XCloner\\phpseclib\\Crypt\\Base' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/Crypt/Base.php',
         'XCloner\\phpseclib\\Crypt\\Blowfish' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/Crypt/Blowfish.php',
@@ -7829,9 +7800,9 @@ class ComposerStaticInit9833a701906c29e14e899e7bad4efc59
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit9833a701906c29e14e899e7bad4efc59::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit9833a701906c29e14e899e7bad4efc59::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit9833a701906c29e14e899e7bad4efc59::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitf6e02fea38b0f2fc3a14ebb6c9b24345::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitf6e02fea38b0f2fc3a14ebb6c9b24345::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitf6e02fea38b0f2fc3a14ebb6c9b24345::$classMap;
 
         }, null, ClassLoader::class);
     }
